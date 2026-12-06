@@ -5,17 +5,17 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
+    "start": "docker build -t portfolio-site . && docker run --rm -p 3000:3000 portfolio-site",
     "lint": "next lint"
   },
   "dependencies": {
     "framer-motion": "^12.9.2",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.503.0",
-    "next": "^15.3.1",
-    "next-mdx-remote": "^5.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "next": "^15.5.29",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "reading-time": "^1.5.0",
     "recharts": "^2.15.3"
   },
@@ -26,10 +26,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.1",
+    "eslint-config-next": "15.5.29",
     "prettier": "^3.5.3",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
   }
 }

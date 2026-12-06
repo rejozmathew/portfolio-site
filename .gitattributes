@@ -1,0 +1,4 @@
+# These files are copied into Linux images; keep LF endings on every platform.
+Dockerfile text eol=lf
+nginx.conf text eol=lf
+.dockerignore text eol=lf

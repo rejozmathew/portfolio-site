@@ -3,8 +3,33 @@ name: Docker Publish
 on:
   push:
     branches: ["main"]
+  # Weekly rebuild so base-image (nginx / Alpine) security fixes are published
+  # even when the site content has not changed.
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
 
 jobs:
+  # Fails (and e-mails the repo owner) when a dependency that ends up in the
+  # shipped site has a known high/critical vulnerability.
+  audit:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
   build-and-push:
     runs-on: ubuntu-latest
 
@@ -35,6 +60,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          pull: true
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/portfolio-site:latest

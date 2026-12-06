@@ -80,7 +80,13 @@ export default async function InterestArticlePage({
         </header>
 
         <div className="prose prose-lg max-w-none">
-          <MDXRemote source={article.content} components={mdxComponents} />
+          {/* Content is our own repo MDX. blockJS:false keeps inline style={{…}} props
+              working; blockDangerousJS still strips eval/Function/process/require. */}
+          <MDXRemote
+            source={article.content}
+            components={mdxComponents}
+            options={{ blockJS: false, blockDangerousJS: true }}
+          />
         </div>
       </article>
     </div>

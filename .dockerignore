@@ -1,0 +1,17 @@
+# Keep the build context small and make sure nothing private can end up in an image layer.
+.git
+.github
+.vscode
+node_modules
+.next
+out
+.env*
+*.log
+*.local.md
+*.pem
+Dockerfile
+.dockerignore
+README.md
+PLAN.md
+TACTICAL_PLAN.md
+page_based_plan.md
