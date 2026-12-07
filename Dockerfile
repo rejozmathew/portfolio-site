@@ -21,6 +21,16 @@ RUN npm run build
 # The base image runs as uid 101 (non-root). The site files are owned by root,
 # so the web server process cannot modify them.
 FROM nginxinc/nginx-unprivileged:stable-alpine-slim AS runner
+
+# The upstream image is rebuilt only every few weeks, so it can lag behind
+# Alpine's security fixes (zlib, OpenSSL, musl, ...). Install them now, as
+# root, then drop back to the unprivileged user (uid 101) the base image runs
+# as. The publish workflow skips the layer cache for this stage, so the weekly
+# rebuild fetches fresh fixes instead of replaying an old layer.
+USER root
+RUN apk upgrade --no-cache
+USER 101
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/out /usr/share/nginx/html
 
