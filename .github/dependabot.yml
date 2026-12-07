@@ -12,6 +12,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # @types/node should describe the Node.js release the site is built with
+      # (node:24 in the Dockerfile), not the newest one. Raise this together
+      # with the base image.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
 
   - package-ecosystem: docker
     directory: "/"
@@ -23,6 +29,11 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Node 25 was a short-lived "Current" release: never LTS, end of life on
+      # 2026-06-01. Stay on LTS lines (24 now, 26 next).
+      - dependency-name: node
+        versions: [">= 25, < 26"]
 
   - package-ecosystem: github-actions
     directory: "/"
