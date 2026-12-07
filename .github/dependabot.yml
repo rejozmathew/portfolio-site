@@ -1,5 +1,5 @@
-# Opens pull requests when dependencies, the Docker base images or the CI
-# actions have updates, so security fixes are not missed.
+# Weekly dependency, base image and CI action updates.
+# Minor and patch updates are grouped: one pull request per ecosystem per week.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,17 +8,40 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      minor-and-patch:
+      npm-minor-and-patch:
         update-types:
           - minor
           - patch
+    ignore:
+      # @types/node should describe the Node.js release the site is built with
+      # (node:24 in the Dockerfile), not the newest one. Raise this together
+      # with the base image.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
 
   - package-ecosystem: docker
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Node 25 was a short-lived "Current" release: never LTS, end of life on
+      # 2026-06-01. Stay on LTS lines (24 now, 26 next).
+      - dependency-name: node
+        versions: [">= 25, < 26"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
