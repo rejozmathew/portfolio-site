@@ -27,8 +27,17 @@ FROM nginxinc/nginx-unprivileged:stable-alpine-slim AS runner
 # root, then drop back to the unprivileged user (uid 101) the base image runs
 # as. The publish workflow skips the layer cache for this stage, so the weekly
 # rebuild fetches fresh fixes instead of replaying an old layer.
+#
+# nginx needs one extra step: the base image pins it (nginx=1.30.6-r1) and
+# installs it from nginx.org's own package repository, so a plain `apk upgrade`
+# skips it. Add that repository for this one command (its signing key is
+# already in the image), let apk move nginx to the newest stable build, then
+# remove the repository again.
 USER root
-RUN apk upgrade --no-cache
+RUN echo "@nginxorg https://nginx.org/packages/alpine/v$(grep -Eo '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+ && apk add --no-cache nginx@nginxorg \
+ && apk upgrade --no-cache \
+ && sed -i '/@nginxorg/d' /etc/apk/repositories
 USER 101
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
