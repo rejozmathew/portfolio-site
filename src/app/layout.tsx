@@ -1,14 +1,27 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google"; // Import Inter
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header"; // Import Header
 import Footer from "@/components/Footer"; // Import Footer
 
-// Setup Inter font
-const inter = Inter({
-  subsets: ["latin"],
+// Inter (latin subset, variable) is committed under ./fonts with its OFL
+// licence, so the build never has to reach Google Fonts.
+const inter = localFont({
+  // Declare only regular and bold, both served by the one variable file:
+  // medium (500) then renders as 400 and semibold (600) as 700.
+  src: [
+    { path: "./fonts/inter-latin-variable.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-latin-variable.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap", // Ensure text remains visible during font load
-  weight: ["400", "700"], // Load regular and bold weights
+  // Google's "latin" range, so other characters keep using the fallback font.
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
 // Update metadata
