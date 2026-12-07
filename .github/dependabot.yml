@@ -1,5 +1,5 @@
-# Opens pull requests when dependencies, the Docker base images or the CI
-# actions have updates, so security fixes are not missed.
+# Weekly dependency, base image and CI action updates.
+# Minor and patch updates are grouped: one pull request per ecosystem per week.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,7 +8,7 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      minor-and-patch:
+      npm-minor-and-patch:
         update-types:
           - minor
           - patch
@@ -17,8 +17,20 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
