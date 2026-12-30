@@ -1,0 +1,31 @@
+name: Dependabot Auto Merge
+
+# Installs small dependency updates without review once their checks pass.
+# Major versions stay open. Turn off under Actions to stop it.
+on:
+  schedule:
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: dependabot-auto-merge
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Merge small updates and publish
+        run: bash .github/scripts/dependabot-auto-merge.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PUBLISH_WORKFLOW: Docker Publish
+          REQUIRED_CHECKS: build image
